@@ -6,13 +6,13 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 15:52:50 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 00:45:32 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:49:30 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_minitalk.h"
 
-static void	ft_signal_sending(pid_t server_pid, char *msg)
+static void	ft_msg_sending(pid_t server_pid, char *msg)
 {
 	int		i;
 	int		bit;
@@ -42,6 +42,6 @@ int	main(int argc, char *argv[])
 {
 	if (argc != 3)
 		return (ft_printf("Invalid number of arguments.\n"));
-	ft_signal_sending(ft_atoi(argv[1]), argv[2]);
+	ft_msg_sending(ft_atoi(argv[1]), argv[2]);
 	return (0);
 }

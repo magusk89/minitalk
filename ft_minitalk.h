@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:05 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 01:36:21 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 05:41:03 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,5 @@
 # define INT_MAX 2147483647
 
 typedef struct sigaction	t_sigaction;
-
-int		ft_atoi(const char *nptr);
 
 #endif

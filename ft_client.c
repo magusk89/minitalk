@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 15:52:50 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 01:49:45 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 04:53:59 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	ft_pid_sending(pid_t server_pid, pid_t client_pid)
 		bit++;
 		if (bit > 31)
 			break ;
-		usleep(150);
+		usleep(200);
 	}
 }
 
@@ -60,7 +60,7 @@ static void	ft_msg_sending(pid_t server_pid, char *msg)
 			i++;
 			bit = 0;
 		}
-		usleep(150);
+		usleep(200);
 	}
 	pause();
 }

@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 01:42:20 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 05:34:20 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,11 +60,11 @@ static void	ft_msg_processing(pid_t *client_pid)
 		{
 			if (!c)
 			{
-				ft_printf("\n");
+				write(1, "\n", 1);
 				kill(*client_pid, SIGUSR1);
 				ft_pid_processing(client_pid);
 			}
-			ft_printf("%c", c);
+			write(1, &c, 1);
 			bit = 1;
 			c = 0;
 		}

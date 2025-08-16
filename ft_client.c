@@ -6,11 +6,38 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 15:52:50 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 00:49:30 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 01:49:45 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_minitalk.h"
+
+static void	ft_signal_handler(int sig)
+{
+	if (sig == SIGUSR1)
+	{
+		ft_printf("Received server signal. Messaging complete.\n");
+		exit(0);
+	}
+}
+
+static void	ft_pid_sending(pid_t server_pid, pid_t client_pid)
+{
+	int		bit;
+
+	bit = 0;
+	while (1)
+	{
+		if (client_pid & (1 << bit))
+			kill(server_pid, SIGUSR2);
+		else
+			kill(server_pid, SIGUSR1);
+		bit++;
+		if (bit > 31)
+			break ;
+		usleep(150);
+	}
+}
 
 static void	ft_msg_sending(pid_t server_pid, char *msg)
 {
@@ -33,15 +60,26 @@ static void	ft_msg_sending(pid_t server_pid, char *msg)
 			i++;
 			bit = 0;
 		}
-		usleep(100);
+		usleep(150);
 	}
-	exit(0);
+	pause();
 }
 
 int	main(int argc, char *argv[])
 {
+	sigset_t		sig_set;
+	t_sigaction		sig_action;
+
 	if (argc != 3)
 		return (ft_printf("Invalid number of arguments.\n"));
+	sigemptyset(&sig_set);
+	sigaddset(&sig_set, SIGUSR1);
+	sig_action.sa_handler = ft_signal_handler;
+	sig_action.sa_mask = sig_set;
+	sig_action.sa_flags = 0;
+	if (sigaction(SIGUSR1, &sig_action, 0))
+		return (0);
+	ft_pid_sending(ft_atoi(argv[1]), getpid());
 	ft_msg_sending(ft_atoi(argv[1]), argv[2]);
 	return (0);
 }

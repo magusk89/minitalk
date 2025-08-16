@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 01:03:04 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 01:42:20 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,34 @@ static void	ft_signal_handler(int sig)
 		g_signal = 1;
 }
 
-static void	ft_msg_processing(void)
+static void	ft_pid_processing(pid_t *client_pid)
+{
+	pid_t		temp_pid;
+	long int	bit;
+
+	bit = 1;
+	temp_pid = 0;
+	g_signal = 0;
+	while (1)
+	{
+		pause();
+		if (g_signal)
+			temp_pid |= bit;
+		bit += bit;
+		if (bit > INT_MAX)
+			break ;
+	}
+	*client_pid = temp_pid;
+}
+
+static void	ft_msg_processing(pid_t *client_pid)
 {
 	int				bit;
 	unsigned char	c;
 
 	bit = 1;
 	c = 0;
+	g_signal = 0;
 	while (1)
 	{
 		pause();
@@ -38,7 +59,11 @@ static void	ft_msg_processing(void)
 		if (bit > 128)
 		{
 			if (!c)
+			{
 				ft_printf("\n");
+				kill(*client_pid, SIGUSR1);
+				ft_pid_processing(client_pid);
+			}
 			ft_printf("%c", c);
 			bit = 1;
 			c = 0;
@@ -50,7 +75,9 @@ int	main(void)
 {
 	sigset_t		sig_set;
 	t_sigaction		sig_action;
+	pid_t			client_pid;
 
+	client_pid = 0;
 	sigemptyset(&sig_set);
 	sigaddset(&sig_set, SIGUSR1);
 	sigaddset(&sig_set, SIGUSR2);
@@ -61,6 +88,7 @@ int	main(void)
 		|| sigaction(SIGUSR2, &sig_action, 0))
 		return (0);
 	ft_printf("Server PID: %d\n", getpid());
-	ft_msg_processing();
+	ft_pid_processing(&client_pid);
+	ft_msg_processing(&client_pid);
 	return (0);
 }

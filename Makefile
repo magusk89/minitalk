@@ -6,7 +6,7 @@
 #    By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/15 01:13:59 by alebarbo          #+#    #+#              #
-#    Updated: 2025/08/16 00:18:47 by alebarbo         ###   ########.fr        #
+#    Updated: 2025/08/16 05:39:03 by alebarbo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ CC = cc -Wall -Wextra -Werror -ggdb
 INC = -Ift_printf
 LIB = -Lft_printf -lftprintf
 SERVER_SRC = ft_server.c
-CLIENT_SRC = ft_client.c ft_atoi.c
+CLIENT_SRC = ft_client.c
 SERVER_OBJ = $(SERVER_SRC:.c=.o)
 CLIENT_OBJ = $(CLIENT_SRC:.c=.o)
 SERVER_NAME = server

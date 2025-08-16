@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 00:49:47 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/16 01:03:04 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	main(void)
 	if (sigaction(SIGUSR1, &sig_action, 0)
 		|| sigaction(SIGUSR2, &sig_action, 0))
 		return (0);
-	ft_printf("Server startup. PID: %d\n", getpid());
+	ft_printf("Server PID: %d\n", getpid());
 	ft_msg_processing();
 	return (0);
 }

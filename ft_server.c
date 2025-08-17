@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/16 05:34:20 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/08/18 00:39:03 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ static void	ft_pid_processing(pid_t *client_pid)
 
 	bit = 1;
 	temp_pid = 0;
-	g_signal = 0;
 	while (1)
 	{
 		pause();
@@ -49,7 +48,6 @@ static void	ft_msg_processing(pid_t *client_pid)
 
 	bit = 1;
 	c = 0;
-	g_signal = 0;
 	while (1)
 	{
 		pause();

@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/08/18 00:39:03 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/16 15:00:31 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static void	ft_signal_handler(int sig)
 		g_signal = 1;
 }
 
-static void	ft_pid_processing(pid_t *client_pid)
+static pid_t	ft_pid_processing(void)
 {
 	pid_t		temp_pid;
 	long int	bit;
@@ -36,12 +36,11 @@ static void	ft_pid_processing(pid_t *client_pid)
 			temp_pid |= bit;
 		bit += bit;
 		if (bit > INT_MAX)
-			break ;
+			return (temp_pid);
 	}
-	*client_pid = temp_pid;
 }
 
-static void	ft_msg_processing(pid_t *client_pid)
+static char	ft_msg_processing(void)
 {
 	int				bit;
 	unsigned char	c;
@@ -55,17 +54,26 @@ static void	ft_msg_processing(pid_t *client_pid)
 			c |= bit;
 		bit += bit;
 		if (bit > 128)
+			return (c);
+	}
+}
+
+static void ft_server_loop(void)
+{
+	pid_t	client_pid;
+	char	msg_char;
+
+	while (1)
+	{
+		msg_char = 1;
+		client_pid = ft_pid_processing();
+		while (msg_char)
 		{
-			if (!c)
-			{
-				write(1, "\n", 1);
-				kill(*client_pid, SIGUSR1);
-				ft_pid_processing(client_pid);
-			}
-			write(1, &c, 1);
-			bit = 1;
-			c = 0;
+			msg_char = ft_msg_processing();
+			ft_printf("%c", msg_char);
 		}
+		kill(client_pid, SIGUSR1);
+		ft_printf("\n");
 	}
 }
 
@@ -73,9 +81,7 @@ int	main(void)
 {
 	sigset_t		sig_set;
 	t_sigaction		sig_action;
-	pid_t			client_pid;
 
-	client_pid = 0;
 	sigemptyset(&sig_set);
 	sigaddset(&sig_set, SIGUSR1);
 	sigaddset(&sig_set, SIGUSR2);
@@ -86,7 +92,6 @@ int	main(void)
 		|| sigaction(SIGUSR2, &sig_action, 0))
 		return (0);
 	ft_printf("Server PID: %d\n", getpid());
-	ft_pid_processing(&client_pid);
-	ft_msg_processing(&client_pid);
+	ft_server_loop();
 	return (0);
 }

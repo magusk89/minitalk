@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/09/16 15:00:31 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/16 15:10:30 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static char	ft_msg_processing(void)
 	}
 }
 
-static void ft_server_loop(void)
+static void	ft_server_loop(void)
 {
 	pid_t	client_pid;
 	char	msg_char;

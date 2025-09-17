@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/09/17 13:03:53 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/17 14:17:00 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,9 @@ static pid_t	ft_pid_processing(void)
 	temp_pid = 0;
 	while (1)
 	{
-		pause();
+		g_signal = -1;
+		while (g_signal == -1)
+			;
 		if (g_signal)
 			temp_pid |= bit;
 		bit += bit;

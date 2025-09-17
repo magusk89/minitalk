@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 15:52:50 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/09/17 13:04:00 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/17 14:20:36 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	ft_pid_sending(pid_t server_pid, pid_t client_pid)
 		bit++;
 		if (bit > 31)
 			break ;
-		usleep(200);
+		usleep(10);
 	}
 }
 

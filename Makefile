@@ -6,7 +6,7 @@
 #    By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/15 01:13:59 by alebarbo          #+#    #+#              #
-#    Updated: 2025/09/17 03:13:29 by alebarbo         ###   ########.fr        #
+#    Updated: 2025/09/17 13:08:25 by alebarbo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,19 +40,19 @@ $(BONUS_SERVER_NAME): $(BONUS_SERVER_OBJ)
 $(BONUS_CLIENT_NAME): $(BONUS_CLIENT_OBJ)
 	$(CC) $(INC) $^ $(LIB) -o $@
 
+$(BONUS_SERVER_OBJ): $(BONUS_SERVER_SRC)
+	$(CC) $(INC) -c $^
+
+$(BONUS_CLIENT_OBJ): $(BONUS_CLIENT_SRC)
+	$(CC) $(INC) -c $^
+
 $(SERVER_NAME): $(SERVER_OBJ)
 	$(CC) $(INC) $^ $(LIB) -o $@
 
 $(CLIENT_NAME): $(CLIENT_OBJ)
 	$(CC) $(INC) $^ $(LIB) -o $@
 
-$(BONUS_SERVER_OBJ): $(BONUS_SERVER_SRC)
-	$(CC) $(INC) -c $^
-
 $(SERVER_OBJ): $(SERVER_SRC)
-	$(CC) $(INC) -c $^
-
-$(BONUS_CLIENT_OBJ): $(BONUS_CLIENT_SRC)
 	$(CC) $(INC) -c $^
 
 $(CLIENT_OBJ): $(CLIENT_SRC)

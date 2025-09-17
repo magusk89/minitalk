@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:54:30 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/09/16 16:30:37 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/16 15:10:30 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static pid_t	ft_pid_processing(void)
 	}
 }
 
-static char	ft_msg_processing(pid_t client_pid)
+static char	ft_msg_processing(void)
 {
 	int				bit;
 	unsigned char	c;
@@ -49,10 +49,7 @@ static char	ft_msg_processing(pid_t client_pid)
 	c = 0;
 	while (1)
 	{
-		g_signal = -1;
-		kill(client_pid, SIGUSR2);
-		while (g_signal == -1)
-			;
+		pause();
 		if (g_signal)
 			c |= bit;
 		bit += bit;
@@ -72,7 +69,7 @@ static void	ft_server_loop(void)
 		client_pid = ft_pid_processing();
 		while (msg_char)
 		{
-			msg_char = ft_msg_processing(client_pid);
+			msg_char = ft_msg_processing();
 			ft_printf("%c", msg_char);
 		}
 		kill(client_pid, SIGUSR1);

@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 15:52:50 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/09/17 03:09:50 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/09/17 13:04:02 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,10 @@ static int	g_signal;
 static void	ft_signal_handler(int sig)
 {
 	if (sig == SIGUSR1)
-		g_signal = 0;
+	{
+		ft_printf("Received server signal. Messaging complete.\n");
+		exit(0);
+	}
 	if (sig == SIGUSR2)
 		g_signal = 1;
 }
@@ -36,7 +39,7 @@ static void	ft_pid_sending(pid_t server_pid, pid_t client_pid)
 		bit++;
 		if (bit > 31)
 			break ;
-		usleep(10);
+		usleep(200);
 	}
 }
 
@@ -47,20 +50,13 @@ static void	ft_msg_sending(pid_t server_pid, char *msg)
 
 	i = 0;
 	bit = 0;
-	g_signal = 1;
 	while (1)
 	{
+		g_signal = 0;
 		if ((unsigned char)msg[i] & (1 << bit))
-		{
-			if (kill(server_pid, SIGUSR2) < 0)
-				exit(0);
-		}
+			kill(server_pid, SIGUSR2);
 		else
-		{
-			if (kill(server_pid, SIGUSR1) < 0)
-				exit(0);
-		}
-		pause();
+			kill(server_pid, SIGUSR1);
 		bit++;
 		if (bit > 7)
 		{
@@ -69,7 +65,10 @@ static void	ft_msg_sending(pid_t server_pid, char *msg)
 			i++;
 			bit = 0;
 		}
+		while (!g_signal)
+			;
 	}
+	pause();
 }
 
 int	main(int argc, char *argv[])
